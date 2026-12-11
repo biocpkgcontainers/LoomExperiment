@@ -10,6 +10,11 @@ BUG FIXES
     Character NA values now give an rhdf5 deprecation warning and are
     read by loompy as "NA".
 
+    o import() no longer fails when asked for a "LoomExperiment" or
+    "RangedLoomExperiment" from a loom file that has reducedDims; the
+    reducedDims are dropped, since only SingleCellLoomExperiment can
+    hold them.
+
 CHANGES IN VERSION 1.10.1
 -------------------------
 
