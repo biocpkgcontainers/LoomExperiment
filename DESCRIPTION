@@ -18,7 +18,7 @@ Authors@R: c(
     person("Bioconductor Package", "Maintainer", ,
         "maintainer@bioconductor.org", "cre")
     )
-Depends: R (>= 3.5.0),
+Depends: R (>= 4.7.0),
          S4Vectors,
          SingleCellExperiment,
          SummarizedExperiment,
