@@ -4,7 +4,7 @@ setMethod('.exportLoom', 'matrix', function(object, con, name)
     object <- t(object)
     tryCatch(
         {
-            rhdf5::h5write(object, con, name)
+            rhdf5::h5write(object, con, name, variableLengthString = FALSE)
             0L
         },
         error = function(err) {
@@ -53,7 +53,12 @@ setMethod('.exportLoom', 'data.frame', function(object, con, name, rowname_attr)
     names <- sprintf('/%s/%s', name, names(object))
     tryCatch(
         {
-            Map(rhdf5::h5write, object, names, MoreArgs = list(file = con))
+            Map(
+                rhdf5::h5write,
+                object,
+                names,
+                MoreArgs = list(file = con, variableLengthString = FALSE)
+            )
             0L
         },
         error = function(err) {
