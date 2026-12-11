@@ -186,6 +186,43 @@ test_that("import() drops reducedDims for classes without them", {
         check.attributes = FALSE)
 })
 
+test_that("import() uses the class recorded by export()", {
+    m <- matrix(1:6, 2)
+    scle0 <- SingleCellLoomExperiment(assays = list(counts = m))
+    f <- tempfile(fileext = ".loom")
+    export(scle0, f)
+    expect_s4_class(import(f), "SingleCellLoomExperiment")
+
+    rle0 <- RangedLoomExperiment(assays = list(counts = m))
+    f <- tempfile(fileext = ".loom")
+    export(rle0, f)
+    expect_s4_class(import(f), "RangedLoomExperiment")
+    expect_false(is(import(f), "SingleCellLoomExperiment"))
+})
+
+test_that("import() guesses the class without a recorded class", {
+    reducedDims(scle) <- list(pca = matrix(1:12, nrow = 6))
+    files <- list(
+        SingleCellLoomExperiment = scle,
+        RangedLoomExperiment = rle_full,
+        LoomExperiment = sle
+    )
+    for (cl in names(files)) {
+        f <- tempfile(fileext = ".loom")
+        export(files[[cl]], f)
+        h5f <- rhdf5::H5Fopen(f)
+        rhdf5::H5Adelete(h5f, "LoomExperiment-class")
+        rhdf5::H5Fclose(h5f)
+        expect_false(
+            "LoomExperiment-class" %in% names(rhdf5::h5readAttributes(f, "/"))
+        )
+        expect_identical(
+            class(import(f)),
+            structure(cl, package = "LoomExperiment")
+        )
+    }
+})
+
 test_that("colData factor columns persist after import", {
     coldat <- DataFrame(cluster = factor(rep(1:3, each = 2)),
         tray = rep(letters[1:2], each = 3), value = 1:6)

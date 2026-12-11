@@ -135,6 +135,27 @@
     identical(adims, c(zrows, crows))
 }
 
+## Class to build when import() is called without 'type': the class
+## that export() recorded in the 'LoomExperiment-class' attribute, else
+## a guess from the file's contents (e.g., for files written by loompy)
+.discover_loom_class <- function(metadata, has_reducedDims, has_ranges) {
+    classes <- c(
+        "SingleCellLoomExperiment",
+        "RangedLoomExperiment",
+        "LoomExperiment"
+    )
+    file_class <- as.character(metadata[["LoomExperiment-class"]])
+    if (length(file_class) == 1L && file_class %in% classes) {
+        file_class
+    } else if (has_reducedDims) {
+        "SingleCellLoomExperiment"
+    } else if (has_ranges) {
+        "RangedLoomExperiment"
+    } else {
+        "LoomExperiment"
+    }
+}
+
 #' @importFrom rhdf5 h5ls h5readAttributes
 #' @importFrom BiocIO import
 #' @importFrom stringr str_split
@@ -312,55 +333,32 @@ setMethod(
             assays <- lapply(assays, t)
         }
 
-        if (!missing(type)) {
-            ## check if LoomExperiment class is specified
-            type <- match.arg(type)
-            le <- do.call(
-                type,
-                list(
-                    assays = assays,
-                    rowData = rowData,
-                    colData = colData,
-                    rowGraphs = row_graphs,
-                    colGraphs = col_graphs
-                )
+        if (missing(type)) {
+            type <- .discover_loom_class(
+                metadata,
+                is_singlecellloomexperiment,
+                is_rangedloomexperiment
             )
-            ## only SingleCellLoomExperiment can hold reducedDims; drop
-            ## them when a class without them is requested
-            if (
-                is_singlecellloomexperiment &&
-                    is(le, "SingleCellLoomExperiment")
-            ) {
-                reducedDims(le) <- reducedDims
-            }
         } else {
-            ## discover
-            if (is_singlecellloomexperiment) {
-                le <- SingleCellLoomExperiment(
-                    assays,
-                    rowData = rowData,
-                    colData = colData,
-                    reducedDims = reducedDims,
-                    rowGraphs = row_graphs,
-                    colGraphs = col_graphs
-                )
-            } else if (is_rangedloomexperiment) {
-                le <- RangedLoomExperiment(
-                    assays,
-                    rowData = rowData,
-                    colData = colData,
-                    rowGraphs = row_graphs,
-                    colGraphs = col_graphs
-                )
-            } else {
-                le <- LoomExperiment(
-                    assays,
-                    rowData = rowData,
-                    colData = colData,
-                    rowGraphs = row_graphs,
-                    colGraphs = col_graphs
-                )
-            }
+            type <- match.arg(type)
+        }
+        le <- do.call(
+            type,
+            list(
+                assays = assays,
+                rowData = rowData,
+                colData = colData,
+                rowGraphs = row_graphs,
+                colGraphs = col_graphs
+            )
+        )
+        ## only SingleCellLoomExperiment can hold reducedDims; drop
+        ## them when a class without them is requested
+        if (
+            is_singlecellloomexperiment &&
+                is(le, "SingleCellLoomExperiment")
+        ) {
+            reducedDims(le) <- reducedDims
         }
 
         metadata <- metadata[names(metadata) != "ReducedDims"]
