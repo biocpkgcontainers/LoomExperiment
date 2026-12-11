@@ -4,8 +4,13 @@ Description: The LoomExperiment package provide a means to easily convert
     the Bioconductor "Experiment" classes to loom files and vice versa.
 Version: 1.33.0
 Encoding: UTF-8
-Author: Martin Morgan, Daniel Van Twisk
-Maintainer: Bioconductor Package Maintainer <maintainer@bioconductor.org>
+Authors@R: c(
+    person("Martin", "Morgan", , , "aut"),
+    person("Daniel", "Van Twisk", , , "aut"),
+    person("Marcel", "Ramos", , , "ctb"),
+    person("Bioconductor Package", "Maintainer", ,
+        "maintainer@bioconductor.org", "cre")
+    )
 Depends: R (>= 3.5.0),
          S4Vectors,
          SingleCellExperiment,
