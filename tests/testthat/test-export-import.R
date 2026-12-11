@@ -166,6 +166,26 @@ test_that("reducedDim mixed dimnames persist after export and import", {
     ly$connect(f)$shape
 })
 
+test_that("import() drops reducedDims for classes without them", {
+    rdresults <- list(pca = matrix(1:12, nrow = 6))
+    reducedDims(scle) <- rdresults
+    f <- tempfile(fileext = ".loom")
+    export(scle, f)
+    for (type in c("LoomExperiment", "RangedLoomExperiment")) {
+        le <- import(f, type = type)
+        expect_identical(class(le), structure(type, package = "LoomExperiment"))
+        expect_identical(dim(le), dim(scle))
+        expect_equal(
+            as.matrix(assay(le)),
+            as.matrix(assay(scle)),
+            check.attributes = FALSE
+        )
+    }
+    iscle <- import(f, type = "SingleCellLoomExperiment")
+    expect_equal(reducedDims(iscle), SimpleList(rdresults),
+        check.attributes = FALSE)
+})
+
 test_that("colData factor columns persist after import", {
     coldat <- DataFrame(cluster = factor(rep(1:3, each = 2)),
         tray = rep(letters[1:2], each = 3), value = 1:6)

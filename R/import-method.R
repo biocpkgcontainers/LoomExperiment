@@ -325,7 +325,12 @@ setMethod(
                     colGraphs = col_graphs
                 )
             )
-            if (is_singlecellloomexperiment) {
+            ## only SingleCellLoomExperiment can hold reducedDims; drop
+            ## them when a class without them is requested
+            if (
+                is_singlecellloomexperiment &&
+                    is(le, "SingleCellLoomExperiment")
+            ) {
                 reducedDims(le) <- reducedDims
             }
         } else {
