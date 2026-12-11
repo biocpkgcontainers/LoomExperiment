@@ -1,3 +1,15 @@
+CHANGES IN VERSION 1.33.1
+-------------------------
+
+BUG FIXES
+
+    o export() writes row and column attributes as fixed-length
+    strings, as Loom spec 2.0.1 requires. Since rhdf5 2.58.0,
+    h5write() writes variable-length strings by default, and loompy
+    rejected the exported files ("dtype object is not allowed").
+    Character NA values now give an rhdf5 deprecation warning and are
+    read by loompy as "NA".
+
 CHANGES IN VERSION 1.10.1
 -------------------------
 
