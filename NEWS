@@ -1,6 +1,16 @@
 CHANGES IN VERSION 1.33.1
 -------------------------
 
+SIGNIFICANT USER-VISIBLE CHANGES
+
+    o import() without 'type' now returns the class that export()
+    recorded in the file's 'LoomExperiment-class' attribute, falling
+    back to guessing from the file's contents when the attribute is
+    absent (e.g., files written by loompy). A SingleCellLoomExperiment
+    without reducedDims, or a RangedLoomExperiment without rowRanges,
+    previously came back as a LoomExperiment. The bundled
+    L1_DRG_20_example.loom now imports as a SingleCellLoomExperiment.
+
 BUG FIXES
 
     o export() writes row and column attributes as fixed-length
