@@ -1,7 +1,14 @@
 Package: LoomExperiment
 Title: LoomExperiment container
-Description: The LoomExperiment package provide a means to easily convert
-    the Bioconductor "Experiment" classes to loom files and vice versa.
+Description: The LoomExperiment package provides a means to easily convert
+    the Bioconductor "Experiment" classes to loom files and vice versa. Loom
+    is an HDF5-based file format for storing large single-cell omics datasets
+    along with row and column annotations and graphs. The package defines the
+    LoomExperiment, RangedLoomExperiment, and SingleCellLoomExperiment
+    classes, which extend SummarizedExperiment, RangedSummarizedExperiment,
+    and SingleCellExperiment, respectively, and the LoomGraph class for row
+    and column graphs. These classes are exported to and imported from loom
+    files via the BiocIO import and export methods.
 Version: 1.33.0
 Encoding: UTF-8
 Authors@R: c(
