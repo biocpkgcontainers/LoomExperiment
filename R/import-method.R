@@ -133,9 +133,17 @@
 #' @importFrom stringr str_split
 #' @export
 setMethod('import', 'LoomFile',
-    function(con, ...,
-             type = c('SingleCellLoomExperiment', 'LoomExperiment', 'RangedLoomExperiment'),
-             rownames_attr = NULL, colnames_attr = NULL)
+    function(
+        con,
+        ...,
+        type = c(
+            'SingleCellLoomExperiment',
+            'LoomExperiment',
+            'RangedLoomExperiment'
+        ),
+        rownames_attr = NULL,
+        colnames_attr = NULL
+    )
 {
     con <- path(con)
     stopifnot(file.exists(con))

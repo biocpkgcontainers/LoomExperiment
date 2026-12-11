@@ -18,7 +18,12 @@ setClass('SingleCellLoomExperiment',
 
 .new_SingleCellLoomExperiment <- function(sce, colGraphs, rowGraphs)
 {
-    new('SingleCellLoomExperiment', sce, colGraphs=colGraphs, rowGraphs=rowGraphs)
+    new(
+        'SingleCellLoomExperiment',
+        sce,
+        colGraphs = colGraphs,
+        rowGraphs = rowGraphs
+    )
 }
 
 #' @export

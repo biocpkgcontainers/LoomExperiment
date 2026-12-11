@@ -58,7 +58,7 @@ setValidity2('LoomGraph', .valid.LoomGraph)
 LoomGraph <- function(from, to, nnode=max(from, to), ..., weight=NULL) {
     if (!is.numeric(c(from, to)))
         stop(
-            '"from" and "to" arguments to LoomGraph constructor  must be numeric'
+            '"from" and "to" arguments to LoomGraph constructor must be numeric'
         )
     sh <- SelfHits(from=as.integer(from), to=as.integer(to), nnode=nnode, ...)
     mcols(sh)$w <- weight
@@ -181,7 +181,7 @@ setMethod('cbind', 'LoomGraphs',
 }
 
 setMethod('loomSelectHits', c('LoomGraph', 'ANY'),
-    function(x, i, nr = NULL, ...)          
+    function(x, i, nr = NULL, ...)
 {
     x <- x[from(x) %in% i & to(x) %in% i]
     from_top <- seq_len(max(i))
@@ -206,7 +206,7 @@ setMethod('loomSelectHits', c('LoomGraph', 'ANY'),
 })
 
 setMethod('loomDropHits', c('LoomGraph', 'ANY'),
-    function(x, i, nr = NULL, ...)          
+    function(x, i, nr = NULL, ...)
 {
     x <- x[!from(x) %in% i & !to(x) %in% i]
 
