@@ -120,7 +120,7 @@ lg
 ```
 
 `LoomGraph` objects can be subset by the 'row'/'col' indices.
- 
+
 ```{r subset_LoomGraph}
 lg[c(1, 2)]
 lg[-c(2)]

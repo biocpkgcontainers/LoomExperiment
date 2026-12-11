@@ -1,4 +1,3 @@
-
 ### =========================================================================
 ### RangedLoomExperiment objects
 ### -------------------------------------------------------------------------
@@ -6,8 +5,9 @@
 
 #' @import SummarizedExperiment
 #' @export
-setClass('RangedLoomExperiment',
-    contains=c('RangedSummarizedExperiment', 'LoomExperiment')
+setClass(
+    'RangedLoomExperiment',
+    contains = c('RangedSummarizedExperiment', 'LoomExperiment')
 )
 
 
@@ -17,24 +17,32 @@ setClass('RangedLoomExperiment',
 
 .new_RangedLoomExperiment <- function(se, colGraphs, rowGraphs)
 {
-    new('RangedLoomExperiment', se, colGraphs=colGraphs, rowGraphs=rowGraphs)
+    new(
+        'RangedLoomExperiment',
+        se,
+        colGraphs = colGraphs,
+        rowGraphs = rowGraphs
+    )
 }
 
 #' @export
 RangedLoomExperiment <-
-    function(..., colGraphs=LoomGraphs(), rowGraphs=LoomGraphs())
+    function(..., colGraphs = LoomGraphs(), rowGraphs = LoomGraphs())
 {
     te <- list(...)
-    if(length(te) > 0 && is(te[[1]], 'SummarizedExperiment'))
+    if (length(te) > 0 && is(te[[1]], 'SummarizedExperiment')) {
         rse <- te[[1]]
-    else {
+    } else {
         rse <- SummarizedExperiment(...)
-        if(!is(rse, 'RangedSummarizedExperiment'))
+        if (!is(rse, 'RangedSummarizedExperiment')) {
             rse <- as(rse, 'RangedSummarizedExperiment')
+        }
     }
-    .new_RangedLoomExperiment(rse,
-                              colGraphs=.change.nnode(colGraphs, ncol(rse)),
-                              rowGraphs=.change.nnode(rowGraphs, nrow(rse)))
+    .new_RangedLoomExperiment(
+        rse,
+        colGraphs = .change.nnode(colGraphs, ncol(rse)),
+        rowGraphs = .change.nnode(rowGraphs, nrow(rse))
+    )
 }
 
 
@@ -44,12 +52,16 @@ RangedLoomExperiment <-
 
 .from_RangedSummarizedExperiment_to_RangedLoomExperiment <- function(from)
 {
-    .new_RangedLoomExperiment(from,
-                              colGraphs=LoomGraphs(),
-                              rowGraphs=LoomGraphs())
+    .new_RangedLoomExperiment(
+        from,
+        colGraphs = LoomGraphs(),
+        rowGraphs = LoomGraphs()
+    )
 }
 
-setAs('RangedSummarizedExperiment', 'RangedLoomExperiment',
+setAs(
+    'RangedSummarizedExperiment',
+    'RangedLoomExperiment',
     .from_RangedSummarizedExperiment_to_RangedLoomExperiment
 )
 
@@ -57,5 +69,4 @@ setAs('RangedSummarizedExperiment', 'RangedLoomExperiment',
 ### Methods.
 ###
 
-#setMethod('[', 'RangedLoomExperiment', .subset.LoomExperiment)
-
+## setMethod('[', 'RangedLoomExperiment', .subset.LoomExperiment)

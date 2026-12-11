@@ -1,4 +1,3 @@
-
 ### =========================================================================
 ### SingleCellLoomExperiment objects
 ### -------------------------------------------------------------------------
@@ -7,8 +6,9 @@
 #' @import SingleCellExperiment
 #' @importFrom SingleCellExperiment SingleCellExperiment
 #' @export
-setClass('SingleCellLoomExperiment',
-    contains=c('SingleCellExperiment', 'RangedLoomExperiment')
+setClass(
+    'SingleCellLoomExperiment',
+    contains = c('SingleCellExperiment', 'RangedLoomExperiment')
 )
 
 
@@ -28,16 +28,19 @@ setClass('SingleCellLoomExperiment',
 
 #' @export
 SingleCellLoomExperiment <-
-    function(..., colGraphs=LoomGraphs(), rowGraphs=LoomGraphs())
+    function(..., colGraphs = LoomGraphs(), rowGraphs = LoomGraphs())
 {
     te <- list(...)
-    if (length(te) > 0 && is(te[[1]], 'SingleCellExperiment'))
+    if (length(te) > 0 && is(te[[1]], 'SingleCellExperiment')) {
         sce <- te[[1]]
-    else
+    } else {
         sce <- SingleCellExperiment(...)
-    .new_SingleCellLoomExperiment(sce,
-                                  colGraphs=.change.nnode(colGraphs, ncol(sce)),
-                                  rowGraphs=.change.nnode(rowGraphs, nrow(sce)))
+    }
+    .new_SingleCellLoomExperiment(
+        sce,
+        colGraphs = .change.nnode(colGraphs, ncol(sce)),
+        rowGraphs = .change.nnode(rowGraphs, nrow(sce))
+    )
 }
 
 
@@ -47,12 +50,16 @@ SingleCellLoomExperiment <-
 
 .from_SingleCellExperiment_to_SingleCellLoomExperiment <- function(from)
 {
-    .new_SingleCellLoomExperiment(from,
-                                  colGraphs=LoomGraphs(),
-                                  rowGraphs=LoomGraphs())
+    .new_SingleCellLoomExperiment(
+        from,
+        colGraphs = LoomGraphs(),
+        rowGraphs = LoomGraphs()
+    )
 }
 
-setAs('SingleCellExperiment', 'SingleCellLoomExperiment',
+setAs(
+    'SingleCellExperiment',
+    'SingleCellLoomExperiment',
     .from_SingleCellExperiment_to_SingleCellLoomExperiment
 )
 
@@ -68,4 +75,3 @@ setMethod('rbind', 'SingleCellLoomExperiment', .rbind.LoomExperiment)
 setMethod('cbind', 'SingleCellLoomExperiment', .cbind.LoomExperiment)
 
 setMethod('show', 'SingleCellLoomExperiment', .show.LoomExperiment)
-
