@@ -9,7 +9,7 @@ Description: The LoomExperiment package provides a means to easily convert
     and SingleCellExperiment, respectively, and the LoomGraph class for row
     and column graphs. These classes are exported to and imported from loom
     files via the BiocIO import and export methods.
-Version: 1.33.1
+Version: 1.33.2
 Encoding: UTF-8
 Authors@R: c(
     person("Martin", "Morgan", , , "aut"),
