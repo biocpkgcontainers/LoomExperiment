@@ -26,7 +26,7 @@ both `LoomExperiment` and `SingleCellExperiment`.
 
 The purpose of the `LoomExperiment` class is to act as an intermediary
 between Bioconductor's Experiment classes and the Linnarsson Lab's Loom
-File Format (http://linnarssonlab.org/loompy/index.html).  The Loom
+File Format (https://linnarssonlab.org/loompy/index.html).  The Loom
 File Format uses HDF5 to store Experiment data.
 
 The `LoomExperiment` family of classes contain the following slots.

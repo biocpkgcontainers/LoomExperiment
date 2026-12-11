@@ -44,7 +44,7 @@
 \title{LoomExperiment, RangedLoomExperiment, and SingleCellLoomExperiment classes}
 
 \description{
-    The LoomExperiment family of classes is used as a bridge between Bioconductor's "Experiment" classes and the Linnarsson Lab's \href{Loom file format}{http://linnarssonlab.org/loompy/index.html}.
+    The LoomExperiment family of classes is used as a bridge between Bioconductor's "Experiment" classes and the Linnarsson Lab's \href{https://linnarssonlab.org/loompy/index.html}{Loom file format}.
     The family of LoomExperiment classes all inherit from the class LoomExperiment as well as their respectively named parent classes.
     The LoomExperiment class inherits from \code{\link[SummarizedExperiment:SummarizedExperiment-class]{SummarizedExperiment}}.
 }
