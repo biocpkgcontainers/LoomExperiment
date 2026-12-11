@@ -5,7 +5,7 @@
 \title{L1_DRG_20_example.loom}
 \format{An hdf5 file in the Loom format}
 \description{
-An example \code{hdf5} file in the Loom file format obtained from the Linnarson
+An example \code{hdf5} file in the Loom file format obtained from the Linnarsson
 Lab.
 
 The original file was imported using \code{LoomExperiment} and truncated using
